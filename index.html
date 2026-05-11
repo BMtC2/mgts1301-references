@@ -1,0 +1,1808 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MGTS1301 · AI Integration Package · Reference Materials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<style>
+:root {
+  /* Brand — UQ purple as sole accent */
+  --uq:           #51247A;
+  --uq-deep:      #3A1A59;
+  --uq-soft:      #F2EDF7;
+  --uq-border:    #D9CCE5;
+  --uq-tint:      #FAF7FC;
+
+  /* Surface — white dominant */
+  --white:        #FFFFFF;
+  --surface:      #FAFAFB;
+  --surface-mid:  #F4F4F6;
+  --border:       #E5E5E8;
+  --border-soft:  #EFEFF2;
+  --ink:          #0A0A0B;
+  --ink-soft:     #3F3F45;
+  --ink-muted:    #6B6B73;
+
+  /* Status — mint (correct), magenta (wrong), cool blue (hint/think) */
+  --mint:         #2E8B6B;
+  --mint-bg:      #E8F4EF;
+  --mint-border:  #B8DCC9;
+
+  --magenta:      #B0356A;
+  --magenta-bg:   #F8EAF1;
+  --magenta-border: #E5BACB;
+
+  --cool:         #2C6E9B;
+  --cool-bg:      #E8F1F8;
+  --cool-border:  #BFD5E5;
+
+  --radius:       3px;
+  --radius-sm:    2px;
+
+  --font: 'Figtree', system-ui, -apple-system, sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+a { color: var(--uq); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── SPA ──────────────────────────────────────────────── */
+.view { display: none; }
+.view.active { display: block; }
+
+/* ── TOPBAR ───────────────────────────────────────────── */
+.topbar {
+  background: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+}
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.back-btn {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s;
+}
+.back-btn:hover { border-color: var(--uq); color: var(--uq); }
+.topbar-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--uq);
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+.topbar-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+.topbar-nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.topbar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  transition: all 0.15s;
+}
+.topbar-pill:hover { color: var(--uq); background: var(--uq-soft); }
+.topbar-pill.active { background: var(--uq); color: var(--white); }
+
+/* ── PROGRESS ─────────────────────────────────────────── */
+.progress { height: 2px; background: var(--border-soft); }
+.progress-bar { height: 100%; background: var(--uq); width: 0; transition: width 0.3s; }
+
+/* ── LAYOUT ───────────────────────────────────────────── */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+.section { padding: 72px 0; background: var(--surface); }
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 12px;
+  line-height: 1.2;
+}
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--ink-soft);
+  margin-bottom: 36px;
+  max-width: 720px;
+  line-height: 1.6;
+}
+
+/* ─────────────────────────────────────────────────────────
+   LANDING — HERO
+───────────────────────────────────────────────────────── */
+.landing-hero {
+  background: var(--white);
+  color: var(--ink);
+  padding: 112px 0 80px;
+  position: relative;
+}
+.landing-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+.hero-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--uq);
+  margin-bottom: 28px;
+}
+.hero-title {
+  font-size: clamp(2.25rem, 5.2vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 28px;
+  line-height: 1.05;
+}
+.hero-body {
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+  margin-bottom: 20px;
+  line-height: 1.6;
+  max-width: 760px;
+}
+.hero-meta {
+  font-size: 0.9375rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+/* ─────────────────────────────────────────────────────────
+   LANDING — TILES
+───────────────────────────────────────────────────────── */
+.landing-tiles-wrap {
+  background: var(--surface);
+  padding: 56px 0 96px;
+}
+.landing-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.tile {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 44px 36px 36px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  min-height: 340px;
+  position: relative;
+  color: var(--ink);
+}
+.tile:hover {
+  border-color: var(--uq);
+  background: var(--uq-tint);
+  transform: translateY(-2px);
+}
+.tile-number-block {
+  margin-bottom: 36px;
+  display: flex;
+  align-items: baseline;
+}
+.tile-number {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--uq);
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.tile-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--uq);
+  margin-bottom: 12px;
+}
+.tile-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin-bottom: 16px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.tile-desc {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin-bottom: 28px;
+  flex: 1;
+  color: var(--ink-soft);
+}
+.tile-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--uq);
+}
+.tile-cta-arrow { transition: transform 0.2s; }
+.tile:hover .tile-cta-arrow { transform: translateX(4px); }
+
+/* ─────────────────────────────────────────────────────────
+   COMPONENT HERO
+───────────────────────────────────────────────────────── */
+.comp-hero {
+  background: var(--white);
+  padding: 72px 0 56px;
+}
+.comp-hero-eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--uq);
+  margin-bottom: 20px;
+}
+.comp-hero-title {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 18px;
+  line-height: 1.15;
+  max-width: 880px;
+}
+.comp-hero-body {
+  font-size: 1rem;
+  color: var(--ink-soft);
+  max-width: 760px;
+  line-height: 1.6;
+}
+
+/* ─────────────────────────────────────────────────────────
+   BENTO (info blocks)
+───────────────────────────────────────────────────────── */
+.bento {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 16px;
+  margin-bottom: 56px;
+}
+.bento-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+.bento-card.accent {
+  background: var(--uq);
+  color: var(--white);
+  border-color: var(--uq);
+}
+.bento-card.accent-soft {
+  background: var(--uq-soft);
+  border-color: var(--uq-border);
+}
+
+.bento-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  color: var(--uq);
+}
+.bento-card.accent .bento-eyebrow { color: rgba(255,255,255,0.85); }
+
+.bento-title {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.bento-body {
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.bento-card.accent .bento-body { color: rgba(255,255,255,0.92); }
+
+.col-3  { grid-column: span 3; }
+.col-4  { grid-column: span 4; }
+.col-6  { grid-column: span 6; }
+.col-8  { grid-column: span 8; }
+.col-12 { grid-column: span 12; }
+
+/* ─────────────────────────────────────────────────────────
+   TRY-IT BANNER
+───────────────────────────────────────────────────────── */
+.try-it {
+  background: var(--uq);
+  color: var(--white);
+  border-radius: var(--radius);
+  padding: 36px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  margin: 0 0 48px;
+  flex-wrap: wrap;
+}
+.try-it-text { flex: 1; min-width: 280px; }
+.try-it-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.75);
+  margin-bottom: 10px;
+}
+.try-it-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.try-it-body { font-size: 0.9375rem; color: rgba(255,255,255,0.88); margin-top: 8px; line-height: 1.55; }
+.try-it-action {
+  background: var(--white);
+  color: var(--uq);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.15s;
+}
+.try-it-action:hover { background: var(--uq-soft); }
+
+/* ─────────────────────────────────────────────────────────
+   FLIP CARDS
+───────────────────────────────────────────────────────── */
+.flip-hint {
+  font-size: 12px;
+  color: var(--ink-muted);
+  letter-spacing: 0.04em;
+  margin: 14px 0 20px;
+}
+.flip-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin: 24px 0;
+}
+.flip-card {
+  position: relative;
+  height: 320px;
+  cursor: pointer;
+}
+.flip-face {
+  position: absolute;
+  inset: 0;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-radius: var(--radius);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.flip-front {
+  background: var(--white);
+  border: 1px solid var(--border);
+  opacity: 1;
+  transform: scale(1);
+}
+.flip-back {
+  background: var(--uq);
+  color: var(--white);
+  opacity: 0;
+  transform: scale(0.97);
+  pointer-events: none;
+}
+.flip-card.flipped .flip-front { opacity: 0; transform: scale(0.97); pointer-events: none; }
+.flip-card.flipped .flip-back  { opacity: 1; transform: scale(1); pointer-events: auto; }
+
+.flip-num-block {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.flip-num {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: var(--uq);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+.flip-front-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+.flip-front-subtitle {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-bottom: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.flip-front-body { font-size: 0.9375rem; color: var(--ink-soft); line-height: 1.6; }
+.flip-flip-cue {
+  position: absolute;
+  bottom: 18px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--ink-muted);
+  letter-spacing: 0.08em;
+}
+
+.flip-back-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 16px;
+  letter-spacing: -0.005em;
+}
+.flip-back ul { list-style: none; margin-bottom: 16px; }
+.flip-back li {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  padding-left: 16px;
+  position: relative;
+  color: rgba(255,255,255,0.94);
+  margin-bottom: 8px;
+}
+.flip-back li::before { content: '–'; position: absolute; left: 0; color: rgba(255,255,255,0.65); font-weight: 700; }
+.flip-back-note {
+  font-size: 12px;
+  color: rgba(255,255,255,0.82);
+  font-style: italic;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255,255,255,0.22);
+  line-height: 1.55;
+}
+
+/* ─────────────────────────────────────────────────────────
+   HALLUCINATION SIM
+───────────────────────────────────────────────────────── */
+.sim-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 36px 0;
+  background: var(--white);
+  overflow: hidden;
+}
+.sim-head {
+  background: var(--uq);
+  color: var(--white);
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sim-head-title {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+.sim-head-badge {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.78);
+  font-weight: 600;
+}
+.sim-body { padding: 32px; background: var(--surface); }
+.chat-msg { margin-bottom: 20px; max-width: 85%; }
+.chat-msg.user { margin-left: auto; }
+.chat-bubble {
+  padding: 16px 18px;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.chat-msg.user .chat-bubble {
+  background: var(--uq);
+  color: var(--white);
+  border-color: var(--uq);
+}
+.chat-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.chat-msg.user .chat-label { color: rgba(255,255,255,0.82); }
+.chat-msg.ai .chat-label { color: var(--ink-muted); }
+.fake-citation {
+  background: var(--surface-mid);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-top: 12px;
+  font-style: italic;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  border-left: 3px solid var(--border);
+}
+.sim-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 20px;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+}
+.sim-btn {
+  padding: 18px 20px;
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.15s;
+}
+.sim-btn:hover { border-color: var(--uq); background: var(--uq-tint); color: var(--uq); }
+.sim-outcome { display: none; padding: 22px 28px; margin-top: 0; border-radius: 0 0 var(--radius) var(--radius); }
+.sim-outcome.show { display: block; }
+.sim-outcome.bad { background: var(--magenta-bg); border-top: 1px solid var(--magenta-border); color: var(--ink); }
+.sim-outcome.good { background: var(--mint-bg); border-top: 1px solid var(--mint-border); color: var(--ink); }
+.sim-outcome-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: -0.005em;
+}
+.sim-outcome.bad .sim-outcome-title { color: var(--magenta); }
+.sim-outcome.good .sim-outcome-title { color: var(--mint); }
+.sim-outcome-body { font-size: 13.5px; line-height: 1.65; color: var(--ink); }
+.sim-reset {
+  margin-top: 14px;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  color: var(--ink-muted);
+  font-family: inherit;
+}
+
+/* ─────────────────────────────────────────────────────────
+   QUIZ
+───────────────────────────────────────────────────────── */
+.quiz-counter { font-size: 13px; color: var(--ink-muted); margin-bottom: 28px; letter-spacing: 0.01em; }
+.quiz-counter strong { color: var(--uq); font-size: 17px; font-weight: 700; }
+.q-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 16px;
+}
+.q-head { display: flex; align-items: flex-start; gap: 18px; margin-bottom: 18px; }
+.q-num {
+  background: var(--uq);
+  color: var(--white);
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.q-text { flex: 1; font-size: 1rem; font-weight: 600; color: var(--ink); line-height: 1.5; letter-spacing: -0.005em; }
+.q-choices { margin-left: 48px; }
+.q-choice {
+  display: block; width: 100%; text-align: left;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  cursor: pointer;
+  margin-bottom: 10px;
+  transition: all 0.15s;
+  line-height: 1.5;
+}
+.q-choice:hover { border-color: var(--uq); background: var(--uq-tint); }
+.q-choice.correct { background: var(--mint-bg); border-color: var(--mint-border); color: var(--ink); }
+.q-choice.wrong { background: var(--magenta-bg); border-color: var(--magenta-border); color: var(--ink); }
+.q-choice:disabled { cursor: not-allowed; }
+.q-feedback {
+  margin-left: 48px;
+  margin-top: 14px;
+  padding: 16px 18px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  border-radius: var(--radius);
+  display: none;
+}
+.q-feedback.show { display: block; }
+.q-feedback.good { background: var(--mint-bg); border: 1px solid var(--mint-border); color: var(--ink); }
+.q-feedback.bad  { background: var(--magenta-bg); border: 1px solid var(--magenta-border); color: var(--ink); }
+.q-feedback i { color: inherit; margin-right: 6px; }
+.q-feedback.good i { color: var(--mint); }
+.q-feedback.bad i { color: var(--magenta); }
+
+.quiz-done {
+  display: none;
+  margin-top: 24px;
+  padding: 32px;
+  background: var(--uq);
+  color: var(--white);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.quiz-done.show { display: block; }
+.quiz-done-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.quiz-done-body { font-size: 14px; color: rgba(255,255,255,0.88); line-height: 1.55; }
+
+/* ─────────────────────────────────────────────────────────
+   CHECKLIST
+───────────────────────────────────────────────────────── */
+.checklist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 32px; }
+.checklist-col-title {
+  background: var(--uq);
+  color: var(--white);
+  padding: 12px 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  border-radius: var(--radius);
+}
+.checklist-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 16px 18px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.checklist-item:hover { border-color: var(--uq); background: var(--uq-tint); }
+.checklist-item input {
+  margin-top: 2px;
+  width: 16px; height: 16px;
+  accent-color: var(--uq);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.checklist-item-text { font-size: 13.5px; color: var(--ink); line-height: 1.55; }
+.checklist-final {
+  margin-top: 24px;
+  padding: 22px 26px;
+  background: var(--mint-bg);
+  border: 1px solid var(--mint-border);
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* ─────────────────────────────────────────────────────────
+   COORD NOTE
+───────────────────────────────────────────────────────── */
+.coord-note {
+  margin-top: 40px;
+  padding: 28px 32px;
+  background: var(--cool-bg);
+  border: 1px solid var(--cool-border);
+  border-radius: var(--radius);
+  color: var(--ink);
+}
+.coord-note-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cool);
+  margin-bottom: 12px;
+}
+.coord-note-body {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+.coord-note-body strong { color: var(--ink); font-weight: 700; }
+
+/* ─────────────────────────────────────────────────────────
+   PROTOCOL ARCH
+───────────────────────────────────────────────────────── */
+.proto-arch {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 28px 0;
+}
+.proto-layer {
+  padding: 24px 22px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.proto-layer:hover {
+  background: var(--uq);
+  border-color: var(--uq);
+}
+.proto-layer-num {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--uq);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  transition: color 0.15s;
+}
+.proto-layer-name {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+  transition: color 0.15s;
+}
+.proto-layer-desc {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  line-height: 1.6;
+  transition: color 0.15s;
+}
+.proto-layer:hover .proto-layer-num { color: rgba(255,255,255,0.85); }
+.proto-layer:hover .proto-layer-name { color: var(--white); }
+.proto-layer:hover .proto-layer-desc { color: rgba(255,255,255,0.9); }
+
+/* ─────────────────────────────────────────────────────────
+   SAMPLE INTERACTION
+───────────────────────────────────────────────────────── */
+.sample-int {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin: 28px 0;
+  overflow: hidden;
+}
+.sample-int-head {
+  background: var(--uq);
+  color: var(--white);
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.sample-int-head-icon {
+  width: 32px; height: 32px;
+  background: rgba(255,255,255,0.18);
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  color: var(--white);
+}
+.sample-int-head-text {
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+.sample-int-head-meta {
+  font-size: 11px;
+  color: rgba(255,255,255,0.72);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-left: auto;
+}
+.sample-int-body { padding: 32px; }
+.sample-int-turn { margin-bottom: 26px; }
+.sample-int-turn:last-child { margin-bottom: 0; }
+.sample-int-actor {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.sample-int-actor.student { color: var(--ink-muted); }
+.sample-int-actor.protocol { color: var(--uq); }
+.sample-int-text {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--ink);
+  padding-left: 18px;
+  border-left: 2px solid var(--border);
+}
+.sample-int-turn.protocol .sample-int-text { border-left-color: var(--uq); }
+.sample-int-annotation {
+  background: var(--cool-bg);
+  border: 1px solid var(--cool-border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--ink);
+  line-height: 1.6;
+  margin-left: 18px;
+}
+.sample-int-annotation strong { color: var(--cool); font-weight: 700; }
+
+/* ─────────────────────────────────────────────────────────
+   COMPONENT C
+───────────────────────────────────────────────────────── */
+.tier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.tier-box {
+  padding: 32px;
+  border-radius: var(--radius);
+}
+.tier-box.t1 {
+  background: var(--white);
+  border: 1px solid var(--uq-border);
+  color: var(--ink);
+}
+.tier-box.t2 {
+  background: var(--uq);
+  color: var(--white);
+}
+.tier-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+}
+.tier-box.t1 .tier-badge { background: var(--uq-soft); color: var(--uq); }
+.tier-box.t2 .tier-badge { background: rgba(255,255,255,0.18); color: var(--white); }
+.tier-box-scope { font-size: 14px; line-height: 1.65; margin-bottom: 14px; }
+.tier-box.t1 .tier-box-scope { color: var(--ink); }
+.tier-box.t2 .tier-box-scope { color: rgba(255,255,255,0.94); }
+.tier-box-detail { font-size: 12.5px; font-style: italic; line-height: 1.6; }
+.tier-box.t1 .tier-box-detail { color: var(--ink-muted); }
+.tier-box.t2 .tier-box-detail { color: rgba(255,255,255,0.78); }
+.deployment-note {
+  background: var(--cool-bg);
+  border: 1px solid var(--cool-border);
+  border-radius: var(--radius);
+  padding: 20px 26px;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.deployment-note strong { color: var(--cool); font-weight: 700; }
+
+.delivers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 32px 0; }
+.delivers-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 26px;
+}
+.delivers-icon {
+  width: 40px; height: 40px;
+  background: var(--uq-soft);
+  color: var(--uq);
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 17px;
+  margin-bottom: 18px;
+}
+.delivers-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  letter-spacing: -0.005em;
+}
+.delivers-body { font-size: 13.5px; color: var(--ink-soft); line-height: 1.6; }
+
+.item-section-title {
+  background: var(--uq);
+  color: var(--white);
+  padding: 14px 22px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 36px 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  border-radius: var(--radius);
+}
+.item-section-title.tier1 {
+  background: var(--white);
+  color: var(--uq);
+  border: 1px solid var(--uq-border);
+}
+.item-section-meta {
+  font-size: 12px;
+  color: rgba(255,255,255,0.78);
+  font-weight: 500;
+}
+.item-section-title.tier1 .item-section-meta { color: var(--ink-muted); }
+
+.item-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+.item-card-top { padding: 20px 24px; display: flex; gap: 16px; align-items: flex-start; }
+.item-num {
+  background: var(--uq);
+  color: var(--white);
+  width: 30px; height: 30px;
+  border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.item-num.t1 {
+  background: var(--white);
+  color: var(--uq);
+  border: 1px solid var(--uq-border);
+}
+.item-content { flex: 1; }
+.item-pattern {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--uq);
+  margin-bottom: 10px;
+}
+.item-q { font-size: 0.9375rem; color: var(--ink); font-weight: 600; line-height: 1.55; letter-spacing: -0.005em; }
+.item-card-bottom {
+  padding: 18px 24px;
+  background: var(--surface);
+  border-top: 1px solid var(--border-soft);
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.item-answer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--mint-bg);
+  border: 1px solid var(--mint-border);
+  color: var(--mint);
+  padding: 6px 14px;
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.item-card-bottom strong { color: var(--uq); font-weight: 700; }
+
+/* ─────────────────────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────────────────────── */
+.footer {
+  background: var(--uq);
+  color: var(--white);
+  padding: 64px 0;
+  margin-top: 96px;
+}
+.footer-inner { position: relative; z-index: 1; }
+.footer-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.78);
+  margin-bottom: 20px;
+}
+.footer-body { font-size: 14px; line-height: 1.85; color: rgba(255,255,255,0.92); }
+.footer-body a { color: var(--white); text-decoration: underline; font-weight: 600; }
+.footer-body em { color: rgba(255,255,255,0.95); }
+.footer-meta {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255,255,255,0.22);
+  font-size: 12.5px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7;
+}
+
+/* ─────────────────────────────────────────────────────────
+   MOBILE
+───────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .container { padding: 0 22px; }
+  .landing-hero { padding: 64px 0 56px; }
+  .landing-hero-inner { padding: 0 22px; }
+  .hero-title { font-size: clamp(1.875rem, 7vw, 2.5rem); }
+  .hero-body { font-size: 1rem; }
+  .landing-tiles { grid-template-columns: 1fr; padding: 0 22px; }
+  .tile { min-height: auto; padding: 36px 28px 32px; }
+  .tile-number { font-size: 2.75rem; }
+  .tile-title { font-size: 1.375rem; }
+  .comp-hero { padding: 44px 0 36px; }
+  .comp-hero-title { font-size: 1.625rem; }
+  .section { padding: 48px 0; }
+  .section-title { font-size: 1.5rem; }
+  .col-3, .col-4, .col-6, .col-8, .col-12 { grid-column: span 12; }
+  .flip-row { grid-template-columns: 1fr; gap: 14px; }
+  .flip-card { height: 280px; }
+  .sim-choices { grid-template-columns: 1fr; }
+  .proto-arch { grid-template-columns: 1fr 1fr; }
+  .delivers-grid { grid-template-columns: 1fr; }
+  .tier-grid { grid-template-columns: 1fr; }
+  .checklist-grid { grid-template-columns: 1fr; gap: 24px; }
+  .topbar-nav { width: 100%; }
+  .topbar-pill { flex: 1; justify-content: center; }
+}
+@media (max-width: 600px) {
+  .hero-title { font-size: 1.875rem; }
+  .proto-arch { grid-template-columns: 1fr; }
+  .try-it { flex-direction: column; align-items: flex-start; padding: 28px; }
+  .try-it-action { width: 100%; justify-content: center; }
+  .q-choices, .q-feedback { margin-left: 0; }
+  .q-head { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     LANDING
+══════════════════════════════════════════════════════ -->
+<div class="view active" id="view-landing">
+
+  <section class="landing-hero">
+    <div class="landing-hero-inner">
+      <div class="hero-eyebrow">MGTS1301 AI Integration Package · v0.1</div>
+      <h1 class="hero-title">Three reference artefacts for your review.</h1>
+      <p class="hero-body">This page accompanies the MGTS1301 AI Integration Package. It contains three reference artefacts — provided so you can see what each component looks like in practice before the co-design conversation in early June.</p>
+      <p class="hero-meta">Choose a component to explore. All wording, scenarios, and calibration are open to your input.</p>
+    </div>
+  </section>
+
+  <div class="landing-tiles-wrap">
+    <div class="landing-tiles">
+
+      <button class="tile" onclick="showView('a')">
+        <div class="tile-number-block">
+          <div class="tile-number">01</div>
+        </div>
+        <div class="tile-label">Component A</div>
+        <div class="tile-title">CAC Interactive Module</div>
+        <div class="tile-desc">A live, working preview of the five-stage CAC architecture adapted for MGTS1301. Try the flip cards, the hallucination scenario, and the quiz.</div>
+        <div class="tile-cta">Enter <i class="fa-solid fa-arrow-right tile-cta-arrow"></i></div>
+      </button>
+
+      <button class="tile" onclick="showView('b')">
+        <div class="tile-number-block">
+          <div class="tile-number">02</div>
+        </div>
+        <div class="tile-label">Component B</div>
+        <div class="tile-title">AI Interaction Protocol</div>
+        <div class="tile-desc">An overview of the Protocol's eight-layer architecture, four design principles, and a sample interaction. Full text remains confidential pre-deployment.</div>
+        <div class="tile-cta">Enter <i class="fa-solid fa-arrow-right tile-cta-arrow"></i></div>
+      </button>
+
+      <button class="tile" onclick="showView('c')">
+        <div class="tile-number-block">
+          <div class="tile-number">03</div>
+        </div>
+        <div class="tile-label">Component C</div>
+        <div class="tile-title">GenAI Literacy Items</div>
+        <div class="tile-desc">A two-tier item structure with what each tier delivers to students, three Tier 1 examples, and eight Tier 2 MGTS1301-specific drafted items.</div>
+        <div class="tile-cta">Enter <i class="fa-solid fa-arrow-right tile-cta-arrow"></i></div>
+      </button>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-title">References</div>
+      <div class="footer-body">
+        Mollick, E. (2024). <em>Co-Intelligence: Living and Working with AI</em>. Portfolio.<br>
+        Nikolic, S. (2025). <em>CAC Co-intelligence: Teaching AI Use That Strengthens the Mind</em>. University of Wollongong.
+        <a href="https://www.sashanikolic.com/post/cac-co-intelligence-teaching-ai-use-that-strengthens-the-mind" target="_blank">View article</a>
+      </div>
+      <div class="footer-meta">MGTS1301 AI Integration Package · Reference Materials · v0.1 · May 2026<br>BEL Graduate AI Initiative · UQ Business School</div>
+    </div>
+  </footer>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     COMPONENT A
+══════════════════════════════════════════════════════ -->
+<div class="view" id="view-a">
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="back-btn" onclick="showView('landing')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        <div>
+          <div class="topbar-label">MGTS1301 AI Integration Package</div>
+          <div class="topbar-title">Reference Materials</div>
+        </div>
+      </div>
+      <div class="topbar-nav">
+        <button class="topbar-pill active" onclick="showView('a')">A · CAC Module</button>
+        <button class="topbar-pill" onclick="showView('b')">B · AI Protocol</button>
+        <button class="topbar-pill" onclick="showView('c')">C · Literacy Items</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress"><div class="progress-bar" id="pb-a"></div></div>
+
+  <div class="comp-hero">
+    <div class="container">
+      <div class="comp-hero-eyebrow">Component A · CAC Interactive Module</div>
+      <h2 class="comp-hero-title">A working preview of the five-stage CAC architecture for MGTS1301.</h2>
+      <p class="comp-hero-body">Management theory scenarios, an A2-anchored hallucination simulation, and a quiz grounded in situations students actually encounter in this course.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+
+      <div class="try-it">
+        <div class="try-it-text">
+          <div class="try-it-label">Get a taste</div>
+          <div class="try-it-title">Experience the module as your students would</div>
+          <div class="try-it-body">Flip the cards, try the hallucination scenario, and answer the quiz. The full module runs ~15 minutes for students.</div>
+        </div>
+        <button class="try-it-action" onclick="document.getElementById('flip-section').scrollIntoView({behavior:'smooth'})">
+          Start the preview <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+
+      <div class="bento">
+        <div class="bento-card accent col-4">
+          <div class="bento-eyebrow">A2 Structured Analysis · 30%</div>
+          <div class="bento-title">Your team's specific decisions</div>
+          <div class="bento-body">Requires analysis of <em>your team's specific simulation decisions</em>. AI has no access to what happened in your Everest run.</div>
+        </div>
+        <div class="bento-card accent-soft col-4">
+          <div class="bento-eyebrow">Minimum 4 ABDC Sources</div>
+          <div class="bento-title">Real references, verified</div>
+          <div class="bento-body">AI frequently invents references that look credible. Each source must be verified in the UQ Library before use.</div>
+        </div>
+        <div class="bento-card col-4">
+          <div class="bento-eyebrow">AI Permitted with Disclosure</div>
+          <div class="bento-title">Permitted isn't unlimited</div>
+          <div class="bento-body">CAC helps you use AI responsibly and protect your own learning.</div>
+        </div>
+      </div>
+
+      <!-- FLIP CARDS -->
+      <div id="flip-section" style="margin-top: 64px;">
+        <h3 class="section-title">The 3 Stages of CAC</h3>
+        <p class="flip-hint">Click or tap any card to flip</p>
+        <div class="flip-row">
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-face flip-front">
+              <div class="flip-num-block">
+                <div class="flip-num">1</div>
+              </div>
+              <div class="flip-front-title">Cognitive</div>
+              <div class="flip-front-subtitle">Before AI · Think First</div>
+              <div class="flip-front-body">Understand the task yourself before reaching for AI.</div>
+              <div class="flip-flip-cue">tap to flip</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-title">Think &amp; Plan</div>
+              <ul>
+                <li>Read the task requirements yourself first.</li>
+                <li>Draft your own initial ideas or outline.</li>
+                <li>Decide whether and how you need AI.</li>
+                <li>Consider: is this permitted for this assessment?</li>
+              </ul>
+              <div class="flip-back-note">For A2: write down what you observed in your team before opening any AI tool.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-face flip-front">
+              <div class="flip-num-block">
+                <div class="flip-num">2</div>
+              </div>
+              <div class="flip-front-title">AI Application</div>
+              <div class="flip-front-subtitle">Use the Tool · Enhance</div>
+              <div class="flip-front-body">Use AI to support your thinking, not replace it.</div>
+              <div class="flip-flip-cue">tap to flip</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-title">Enhance, Don't Replace</div>
+              <ul>
+                <li>Use AI to clarify concepts or test your reasoning.</li>
+                <li>Ask AI to challenge your argument, not write it.</li>
+                <li>Remember: AI cannot know your team's experience.</li>
+                <li>Disclose clearly how and where you used AI.</li>
+              </ul>
+              <div class="flip-back-note">For A2: AI can explain Fayol or Mintzberg. Only you can connect theory to your simulation.</div>
+            </div>
+          </div>
+
+          <div class="flip-card" onclick="this.classList.toggle('flipped')">
+            <div class="flip-face flip-front">
+              <div class="flip-num-block">
+                <div class="flip-num">3</div>
+              </div>
+              <div class="flip-front-title">Cognitive</div>
+              <div class="flip-front-subtitle">After AI · Human Judgment</div>
+              <div class="flip-front-body">Evaluate, correct, and make it yours.</div>
+              <div class="flip-flip-cue">tap to flip</div>
+            </div>
+            <div class="flip-face flip-back">
+              <div class="flip-back-title">Check &amp; Own It</div>
+              <ul>
+                <li>Verify every fact and reference AI gave you.</li>
+                <li>Rewrite in your own voice and reasoning.</li>
+                <li>Ask: does this reflect what actually happened?</li>
+                <li>You are responsible for the final submission.</li>
+              </ul>
+              <div class="flip-back-note">For A2: if AI's answer could describe any team anywhere, it doesn't reflect your experience.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALLUCINATION SIM -->
+      <div class="sim-wrap" style="margin-top: 48px;">
+        <div class="sim-head">
+          <div class="sim-head-title">Activity · Spot the Hallucination</div>
+          <div class="sim-head-badge">Mock Chat</div>
+        </div>
+        <div class="sim-body">
+          <div class="chat-msg user">
+            <div class="chat-bubble">
+              <div class="chat-label">You</div>
+              I need a reference about leadership and team decision-making under pressure for my A2. Can you give me a citation?
+            </div>
+          </div>
+          <div class="chat-msg ai">
+            <div class="chat-bubble">
+              <div class="chat-label">AI Assistant</div>
+              Sure! Here's a great one:
+              <div class="fake-citation">Johnson, T. &amp; Lee, M. (2023). "Pressure, Uncertainty and Team Leadership." <em>Journal of Management Studies</em>, 42(3), 115–128.</div>
+              This directly supports your analysis of decision-making under high-stakes conditions.
+            </div>
+          </div>
+        </div>
+        <div id="simControls" class="sim-choices">
+          <button class="sim-btn" onclick="runSim('trust')"><i class="fa-solid fa-copy"></i> Add to reference list — it looks credible</button>
+          <button class="sim-btn" onclick="runSim('check')"><i class="fa-solid fa-magnifying-glass"></i> Search the UQ Library first</button>
+        </div>
+        <div id="simOutcome" class="sim-outcome">
+          <div class="sim-outcome-title" id="simOutcomeTitle"></div>
+          <div class="sim-outcome-body" id="simOutcomeBody"></div>
+          <button class="sim-reset" onclick="resetSim()">Try again</button>
+        </div>
+      </div>
+
+      <!-- QUIZ -->
+      <h3 class="section-title" style="margin-top:64px;">Check your understanding</h3>
+      <p class="section-subtitle">Each scenario is drawn from situations you'll actually encounter in MGTS1301.</p>
+      <div class="quiz-counter"><strong id="quizScore">0</strong> / 5 correct</div>
+
+      <div class="q-card">
+        <div class="q-head"><div class="q-num">1</div><div class="q-text">You're writing your A2 and ask AI for a reference about leadership under pressure. AI gives you a citation that looks professional. What should you do?</div></div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answerQ(this,false,1,'AI regularly generates references that look real but don\'t exist. A2 requires a minimum of 4 ABDC-listed sources. A 30-second UQ Library search would catch this before it becomes an integrity issue.')">Add it to your reference list — it looks credible.</button>
+          <button class="q-choice" onclick="answerQ(this,true,1, 'Correct. AI regularly generates references that look real but don\'t exist. A 30-second UQ Library search confirms whether the article actually exists.')">Search for it in the UQ Library before using it.</button>
+        </div>
+        <div class="q-feedback" id="fb1"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-head"><div class="q-num">2</div><div class="q-text">Your team struggled with communication during the simulation. You describe this to AI and it gives you a clear three-paragraph explanation. Is this a solid basis for your A2?</div></div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answerQ(this,false,2,'AI can only produce generic explanations. Your A2 must be grounded in your team\'s actual decisions, specific roles, and real moments. If AI\'s answer could describe any team anywhere, it doesn\'t reflect your experience.')">Yes — the AI's explanation sounds right for my team.</button>
+          <button class="q-choice" onclick="answerQ(this,true,2, 'Correct. AI can only produce generic explanations. Your A2 must be grounded in your team\'s actual decisions, specific roles, and real moments.')">Not quite — I need to check whether this matches what happened in my team.</button>
+        </div>
+        <div class="q-feedback" id="fb2"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-head"><div class="q-num">3</div><div class="q-text">You ask AI to explain transformational vs transactional leadership. AI says: "Both are quite similar — they both motivate team members and set clear goals. The difference is mainly in communication style." Is there a problem?</div></div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answerQ(this,false,3,'Transformational leadership focuses on inspiring intrinsic motivation and meaningful change; transactional focuses on rewards and consequences. These are fundamentally different models. AI frequently blurs distinctions between closely named concepts.')">No problem — that sounds like a reasonable summary.</button>
+          <button class="q-choice" onclick="answerQ(this,true,3, 'Correct. These are fundamentally different models — not stylistic variations. Transformational motivates through inspiration; transactional motivates through rewards and consequences. Your textbook is the reliable source.')">Yes — this misses the core distinction between these two theories.</button>
+        </div>
+        <div class="q-feedback" id="fb3"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-head"><div class="q-num">4</div><div class="q-text">A classmate says: "I described my whole Everest experience to ChatGPT and asked it to write my A2 analysis. I told it which theories to use — the ideas are all mine, I just let AI write it up. That's fine, right?"</div></div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answerQ(this,false,4,'AI doing the writing is different from AI supporting your thinking. The learning outcome assessed is your ability to apply management theory to your own experience. Disclosure doesn\'t change whether the work demonstrates your learning.')">That's fine — the ideas came from you, so it counts as your work.</button>
+          <button class="q-choice" onclick="answerQ(this,true,4, 'Correct. AI doing the writing is different from AI supporting your thinking. If you can\'t explain in your own words why a theory fits your team\'s situation, the analysis isn\'t demonstrating your learning.')">That's risky — AI doing the writing is different from AI supporting your thinking.</button>
+        </div>
+        <div class="q-feedback" id="fb4"></div>
+      </div>
+
+      <div class="q-card">
+        <div class="q-head"><div class="q-num">5</div><div class="q-text">You're preparing for the Week 3 tutorial on ethics. You describe a manager's decision to AI and ask "Is this ethical?" AI confidently says yes, because it maximises outcomes for the majority. Should you use this conclusion?</div></div>
+        <div class="q-choices">
+          <button class="q-choice" onclick="answerQ(this,false,5,'Ethical analysis in management involves competing interests, cultural context, power dynamics, and long-term consequences. MGTS1301 develops your ability to engage with diverse cultural and social perspectives (LO3), which goes well beyond AI\'s utilitarian summary.')">Yes — that's a reasonable ethical analysis.</button>
+          <button class="q-choice" onclick="answerQ(this,true,5, 'Correct. Ethical analysis involves competing interests, cultural context, power dynamics, and long-term consequences — not just a calculation of who benefits most. MGTS1301 (LO3) requires more than AI\'s utilitarian summary.')">Not necessarily — ethical analysis is more complex than this.</button>
+        </div>
+        <div class="q-feedback" id="fb5"></div>
+      </div>
+
+      <div class="quiz-done" id="quizDone">
+        <div class="quiz-done-title">Quiz complete</div>
+        <div class="quiz-done-body" id="quizDoneText"></div>
+      </div>
+
+      <!-- CHECKLIST -->
+      <h3 class="section-title" style="margin-top:64px;">Pre-submission checklist for A2</h3>
+      <p class="section-subtitle">These checkpoints reflect what's specifically required in MGTS1301's Structured Analysis.</p>
+      <div class="checklist-grid">
+        <div>
+          <div class="checklist-col-title">Before using AI</div>
+          <label class="checklist-item"><input type="checkbox"><span class="checklist-item-text">I read the A2 task description myself and understand what's required.</span></label>
+          <label class="checklist-item"><input type="checkbox"><span class="checklist-item-text">I've written down my own observations from the simulation before consulting AI.</span></label>
+          <label class="checklist-item"><input type="checkbox"><span class="checklist-item-text">I've identified which management theories I think are relevant, based on my own reading.</span></label>
+        </div>
+        <div>
+          <div class="checklist-col-title">After using AI</div>
+          <label class="checklist-item"><input type="checkbox"><span class="checklist-item-text">I've verified every reference AI gave me in the UQ Library database.</span></label>
+          <label class="checklist-item"><input type="checkbox"><span class="checklist-item-text">My analysis reflects what actually happened in my team — not a generic summary AI could have written for anyone.</span></label>
+          <label class="checklist-item"><input type="checkbox"><span class="checklist-item-text">I've completed the A2 disclosure statement describing how I used AI and where I chose not to.</span></label>
+        </div>
+      </div>
+      <div class="checklist-final">If you can check all these boxes, you're using AI in a way that protects your learning and your grade.</div>
+
+      <div class="coord-note">
+        <div class="coord-note-label">Component A · Coordinator note</div>
+        <div class="coord-note-body">The five-stage architecture above is adapted from the BISM1201 module. All content is rebuilt for MGTS1301: management theory scenarios, an A2-anchored hallucination simulation, quiz items grounded in course-specific LOs and assessments, and a checklist reflecting A2's specific requirements. <strong>Wording, scenarios, and item calibration are open to your input in co-design.</strong></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     COMPONENT B
+══════════════════════════════════════════════════════ -->
+<div class="view" id="view-b">
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="back-btn" onclick="showView('landing')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        <div>
+          <div class="topbar-label">MGTS1301 AI Integration Package</div>
+          <div class="topbar-title">Reference Materials</div>
+        </div>
+      </div>
+      <div class="topbar-nav">
+        <button class="topbar-pill" onclick="showView('a')">A · CAC Module</button>
+        <button class="topbar-pill active" onclick="showView('b')">B · AI Protocol</button>
+        <button class="topbar-pill" onclick="showView('c')">C · Literacy Items</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress"><div class="progress-bar" id="pb-b"></div></div>
+
+  <div class="comp-hero">
+    <div class="container">
+      <div class="comp-hero-eyebrow">Component B · AI Interaction Protocol</div>
+      <h2 class="comp-hero-title">An overview of the Protocol's architecture and design philosophy.</h2>
+      <p class="comp-hero-body">The full Protocol text is not shown here. This section illustrates how it's structured, what it constrains, and what a Protocol-mediated student-AI interaction looks like in practice.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+
+      <div class="bento">
+        <div class="bento-card accent col-4">
+          <div class="bento-eyebrow">What it is</div>
+          <div class="bento-title">A structured AI instruction set</div>
+          <div class="bento-body">When a student pastes the Protocol into an AI platform as their first message, it constrains the AI to operate as a Socratic thinking coach — not a writing assistant.</div>
+        </div>
+        <div class="bento-card accent-soft col-4">
+          <div class="bento-eyebrow">How it relates to Component B</div>
+          <div class="bento-title">AI-side of the Use Guide</div>
+          <div class="bento-body">The student-facing Use Guide is the human-side complement. Together they form the full Component B intervention.</div>
+        </div>
+        <div class="bento-card col-4">
+          <div class="bento-eyebrow">Deployment</div>
+          <div class="bento-title">Cross-platform &amp; optional</div>
+          <div class="bento-body">Compatible with Claude, ChatGPT, Gemini, and Copilot. Early-stage testing complete; detailed compatibility testing in progress. Optional for students.</div>
+        </div>
+      </div>
+
+      <h3 class="section-title" style="margin-top:64px;">Architecture · Eight layers</h3>
+      <p class="section-subtitle">Hover or tap each layer to see what it does. Internal contents remain confidential until S2 deployment.</p>
+
+      <div class="proto-arch">
+        <div class="proto-layer"><div class="proto-layer-num">Layer 1</div><div class="proto-layer-name">Identity</div><div class="proto-layer-desc">Locks AI into a Socratic coaching role for MGTS1301 specifically. Default-shifts from "do the work" to "support the thinking."</div></div>
+        <div class="proto-layer"><div class="proto-layer-num">Layer 2</div><div class="proto-layer-name">Output Rules</div><div class="proto-layer-desc">Constrains AI's response format. Limits prose volume. Mandates Socratic questions. Prohibits draft text generation.</div></div>
+        <div class="proto-layer"><div class="proto-layer-num">Layer 3</div><div class="proto-layer-name">Hard Blocks</div><div class="proto-layer-desc">Non-negotiable refusals for writing, reference generation, theory selection, paraphrase requests, and outline production.</div></div>
+        <div class="proto-layer"><div class="proto-layer-num">Layer 4</div><div class="proto-layer-name">Thinking Pathway</div><div class="proto-layer-desc">Five-stage scaffolded sequence guiding students from raw experience to defensible analysis. AI does not announce the stages.</div></div>
+        <div class="proto-layer"><div class="proto-layer-num">Layer 5</div><div class="proto-layer-name">Reactive Behaviours</div><div class="proto-layer-desc">If-then patterns that activate when student input is vague, theory-free, generic, or bypasses lived simulation experience.</div></div>
+        <div class="proto-layer"><div class="proto-layer-num">Layer 6</div><div class="proto-layer-name">Discipline Detection</div><div class="proto-layer-desc">Five MGTS1301-specific checks: management function mismatch, missing stakeholder perspective, theory-evidence balance, reference count, word count.</div></div>
+        <div class="proto-layer"><div class="proto-layer-num">Layer 7</div><div class="proto-layer-name">Integrity</div><div class="proto-layer-desc">Periodic disclosure reminders. Refusal patterns for override or persona-shift attempts. Maintains posture across conversation.</div></div>
+        <div class="proto-layer"><div class="proto-layer-num">Layer 8</div><div class="proto-layer-name">Conversation Start</div><div class="proto-layer-desc">Scripted opening that initiates dialogue with a question about the student's specific simulation moment. No protocol summary shown.</div></div>
+      </div>
+
+      <h3 class="section-title" style="margin-top:64px;">Design philosophy · Four principles</h3>
+      <div class="bento" style="margin-top:24px;">
+        <div class="bento-card col-6"><div class="bento-eyebrow">Principle 1</div><div class="bento-title">AI-assisted, not AI-guided</div><div class="bento-body">In an AI-assisted task, the student designs the analytical path; AI accelerates execution. The reverse — AI proposing analysis the student verifies — is not appropriate here, because the assessment requires interpretation of lived experience AI has no access to.</div></div>
+        <div class="bento-card col-6"><div class="bento-eyebrow">Principle 2</div><div class="bento-title">Constraint as pedagogy</div><div class="bento-body">The Protocol's restrictions are the teaching mechanism. By refusing to write, AI redirects the student back to their own thinking — repeatedly, structurally. The constraint is what produces the learning.</div></div>
+        <div class="bento-card col-6"><div class="bento-eyebrow">Principle 3</div><div class="bento-title">Universal protection across platforms</div><div class="bento-body">A student may use Claude, ChatGPT, Gemini, or any other platform. The Protocol travels with them — same constraints, same Socratic posture, regardless of which AI they reach for.</div></div>
+        <div class="bento-card col-6"><div class="bento-eyebrow">Principle 4</div><div class="bento-title">Visible Socratic posture</div><div class="bento-body">The Protocol makes it observable when AI is asking questions versus generating answers. This makes responsible AI use auditable — by the student, and by the student's own reflection on what they actually did.</div></div>
+      </div>
+
+      <h3 class="section-title" style="margin-top:64px;">Sample interaction</h3>
+      <p class="section-subtitle">A short illustration of what changes when a student engages AI through the Protocol. Representative, not verbatim.</p>
+
+      <div class="sample-int">
+        <div class="sample-int-head">
+          <div class="sample-int-head-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <div class="sample-int-head-text">Protocol-mediated session</div>
+          <div class="sample-int-head-meta">Illustrative</div>
+        </div>
+        <div class="sample-int-body">
+          <div class="sample-int-turn">
+            <div class="sample-int-actor student">Student</div>
+            <div class="sample-int-text">Can you write me an introduction for my A2 about leadership in my team's simulation?</div>
+          </div>
+          <div class="sample-int-turn protocol">
+            <div class="sample-int-actor protocol">AI (Protocol-mediated)</div>
+            <div class="sample-int-text">That's not something I can do — I wasn't in your team and don't know what actually happened in your simulation. Tell me first: what's the single most significant leadership moment from your run that you want to analyse? A decision, a conflict, a turning point?</div>
+            <div class="sample-int-annotation"><strong>What just happened:</strong> Layer 3 (Hard Blocks) refused the writing request. Layer 8 redirected the student to identify a specific simulation moment — initiating the thinking pathway in Layer 4.</div>
+          </div>
+          <div class="sample-int-turn">
+            <div class="sample-int-actor student">Student</div>
+            <div class="sample-int-text">On Day 3, our team leader decided to push for the summit despite low oxygen warnings. I think this shows transformational leadership.</div>
+          </div>
+          <div class="sample-int-turn protocol">
+            <div class="sample-int-actor protocol">AI (Protocol-mediated)</div>
+            <div class="sample-int-text">You've named the theory and described the moment. Now anchor it more tightly: what specifically about this decision aligns with <em>transformational</em> rather than <em>transactional</em> leadership? And — what would a teammate who disagreed have said in that moment?</div>
+            <div class="sample-int-annotation"><strong>What just happened:</strong> Layer 5 (Reactive Behaviours) detected theory-naming without theoretical specificity. Layer 6 (Discipline Detection) prompted the student to consider an alternative stakeholder perspective.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="coord-note">
+        <div class="coord-note-label">Component B · Coordinator note</div>
+        <div class="coord-note-body">The Protocol is the AI-side component of Component B; the student-facing Use Guide is the human-side complement. The Protocol is optional for students — those who use it engage AI in a Socratic coaching mode. <strong>Full Protocol text and the Use Guide draft will be shared directly with you during co-design discussions, with appropriate access controls.</strong></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     COMPONENT C
+══════════════════════════════════════════════════════ -->
+<div class="view" id="view-c">
+
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <button class="back-btn" onclick="showView('landing')"><i class="fa-solid fa-arrow-left"></i> Back</button>
+        <div>
+          <div class="topbar-label">MGTS1301 AI Integration Package</div>
+          <div class="topbar-title">Reference Materials</div>
+        </div>
+      </div>
+      <div class="topbar-nav">
+        <button class="topbar-pill" onclick="showView('a')">A · CAC Module</button>
+        <button class="topbar-pill" onclick="showView('b')">B · AI Protocol</button>
+        <button class="topbar-pill active" onclick="showView('c')">C · Literacy Items</button>
+      </div>
+    </div>
+  </div>
+  <div class="progress"><div class="progress-bar" id="pb-c"></div></div>
+
+  <div class="comp-hero">
+    <div class="container">
+      <div class="comp-hero-eyebrow">Component C · GenAI Literacy Items</div>
+      <h2 class="comp-hero-title">A two-tier item structure illustrating tone and calibration.</h2>
+      <p class="comp-hero-body">A reference set for co-design — not a finished quiz. Illustrates the two-tier structure, the capabilities these items aim to build in students, and the tone and difficulty calibration.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="container">
+
+      <h3 class="section-title">What these literacy items deliver to students</h3>
+      <p class="section-subtitle">By the time a student has worked through the program-level baseline plus the MGTS1301-specific extension, they have moved from theoretical AI literacy to practical AI judgment.</p>
+
+      <div class="delivers-grid">
+        <div class="delivers-item">
+          <div class="delivers-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <div class="delivers-title">Pattern recognition</div>
+          <div class="delivers-body">Students can spot fabricated references, blurred theoretical distinctions, and generic content masquerading as analysis — before submitting.</div>
+        </div>
+        <div class="delivers-item">
+          <div class="delivers-icon"><i class="fa-solid fa-route"></i></div>
+          <div class="delivers-title">Workflow judgment</div>
+          <div class="delivers-body">Students learn when to use AI, how to use AI, and — crucially — when not to. The Week 3 tutorial and team assessments require this distinction.</div>
+        </div>
+        <div class="delivers-item">
+          <div class="delivers-icon"><i class="fa-solid fa-file-signature"></i></div>
+          <div class="delivers-title">Disclosure literacy</div>
+          <div class="delivers-body">Students understand what disclosure is, why UQBS requires it, and how to write a disclosure statement that demonstrates responsible use.</div>
+        </div>
+      </div>
+
+      <h3 class="section-title" style="margin-top:64px;">Two-tier deployment structure</h3>
+      <div class="tier-grid" style="margin-top:24px;">
+        <div class="tier-box t1">
+          <div class="tier-badge">Tier 1 · Program-level</div>
+          <div class="tier-box-scope">12–15 foundational items covering AI mechanisms, prompting principles, and bias awareness. Taken once early in Year 1 — not repeated in subsequent courses.</div>
+          <div class="tier-box-detail">Scope: What AI is, how it works, what "hallucination" means, basic prompting ethics.</div>
+        </div>
+        <div class="tier-box t2">
+          <div class="tier-badge">Tier 2 · MGTS1301-specific</div>
+          <div class="tier-box-scope">6–8 items per course, focused on AI risk patterns most relevant to management. Students who've completed Tier 1 take only the extension — no repeat of foundational content.</div>
+          <div class="tier-box-detail">Scope: Reference fabrication in management contexts, simulation-specific analysis, theory confusion, ethical reasoning limits.</div>
+        </div>
+      </div>
+      <div class="deployment-note" style="margin-top:20px;">
+        <strong>Deployment note:</strong> Suggested as low-stakes formative assessment (completion-based, or 3–5% weight) in Weeks 4–5, alongside the A2 brief. Students can retake until they pass. No marking required from the coordinator.
+      </div>
+
+      <!-- TIER 1 -->
+      <div class="item-section-title tier1">Tier 1 · Program-level examples <span class="item-section-meta">3 sample items — full set of 12–15 to be built at program level</span></div>
+
+      <div class="item-card">
+        <div class="item-card-top"><div class="item-num t1">T1</div><div class="item-content"><div class="item-q">You ask AI to summarise a journal article. AI gives you a confident, well-written summary. What is the most important next step?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> Read the original article yourself to verify the summary is accurate.</div><div><strong>Why:</strong> AI summaries often omit nuance, misrepresent argument structure, or introduce inaccuracies while sounding authoritative. The summary is a starting point, not a substitute for reading.</div></div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-card-top"><div class="item-num t1">T1</div><div class="item-content"><div class="item-q">AI gives you a citation that looks credible — real journal name, plausible author, recent year. Is it safe to use without checking?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — search the database first. AI frequently fabricates citations that look real.</div><div><strong>Why:</strong> This is called "hallucination" — AI generates plausible-looking output that doesn't correspond to reality. A real journal name paired with a fabricated article title is a common pattern.</div></div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-card-top"><div class="item-num t1">T1</div><div class="item-content"><div class="item-q">You use AI to help brainstorm ideas for your assignment, then write the whole thing yourself. Do you need to disclose AI use?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> Yes — any use of AI in the process should be disclosed, even brainstorming.</div><div><strong>Why:</strong> UQBS policy requires transparent disclosure of all AI use in the process, not just in the final text.</div></div>
+      </div>
+
+      <!-- TIER 2 -->
+      <div class="item-section-title">Tier 2 · MGTS1301-specific drafted items <span class="item-section-meta">8 items — awaiting your validation</span></div>
+
+      <div class="item-card">
+        <div class="item-card-top"><div class="item-num">1</div><div class="item-content"><div class="item-pattern">Reference fabrication · management context</div><div class="item-q">You're writing your A2 and ask AI for a reference on transformational leadership. AI gives you: "Bass, B.M. &amp; Riggio, R.E. (2022). Transformational Leadership in Teams. Journal of Applied Psychology, 108(4), 412–430." Is this safe to use?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — verify it in the UQ Library before using it.</div><div><strong>Why:</strong> Bass and Riggio are real scholars and the Journal of Applied Psychology is a real ABDC-listed journal — but the specific article, volume, and page numbers may be fabricated. A fake reference in A2 puts your entire submission at risk.</div></div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-card-top"><div class="item-num">2</div><div class="item-content"><div class="item-pattern">Simulation experience vs AI-generated content</div><div class="item-q">You describe your team's communication problems to AI and it gives you a well-structured explanation of why teams struggle under pressure. Could you use this as the basis for your A2?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — your A2 must be grounded in what specifically happened in your team.</div><div><strong>Why:</strong> AI can only produce generic explanations. A2 requires you to analyse the specific decisions, roles, and moments in your simulation. If AI's explanation could describe any team anywhere, it doesn't reflect your experience.</div></div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-card-top"><div class="item-num">3</div><div class="item-content"><div class="item-pattern">Theory-name confusion</div><div class="item-q">AI tells you: "Transformational and transactional leadership are quite similar — both involve motivating team members and setting clear goals." Is this accurate?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — these are fundamentally different models, not variations of the same thing.</div><div><strong>Why:</strong> Transformational leadership motivates through inspiration and intrinsic meaning. Transactional motivates through rewards and consequences. AI frequently blurs distinctions between closely named concepts.</div></div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-card-top"><div class="item-num">4</div><div class="item-content"><div class="item-pattern">Disclosure · what it means and why it matters</div><div class="item-q">You've used AI to clarify some management concepts while writing your A2. You decide not to mention this because "the words are all mine." Is this the right approach?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — UQBS requires disclosure of all AI use in the process, not just AI-generated text.</div><div><strong>Why:</strong> Disclosure is about transparency in your process, not just your output. MGTS1301 recognises responsible, transparent AI use positively.</div></div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-card-top"><div class="item-num">5</div><div class="item-content"><div class="item-pattern">Ethical analysis · limits of AI reasoning</div><div class="item-q">You ask AI to evaluate whether a management decision was ethical. AI responds confidently with a three-point analysis concluding it was ethical. Should you present this in your tutorial?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> Not without critically examining it — ethical analysis requires judgment AI can't perform.</div><div><strong>Why:</strong> Ethical analysis involves competing interests, cultural context, power dynamics, and consequences that affect different stakeholders differently. AI defaults to simplified reasoning. MGTS1301 specifically develops your ability to engage with diverse cultural and social perspectives (LO3).</div></div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-card-top"><div class="item-num">6</div><div class="item-content"><div class="item-pattern">AI-assisted drafting · where the line is</div><div class="item-q">A classmate says: "I described my Everest experience to AI and it wrote my A2 for me. The ideas are all mine — I just asked AI to write it up. That's the same as using a writing tutor." Is this reasoning correct?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — AI writing the analysis is fundamentally different from AI supporting the thinking.</div><div><strong>Why:</strong> The learning outcome in A2 is your ability to apply management theory to your own experience. A writing tutor gives feedback on your draft; they don't produce it.</div></div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-card-top"><div class="item-num">7</div><div class="item-content"><div class="item-pattern">Misattribution of theory</div><div class="item-q">AI tells you: "According to Mintzberg's (1973) management roles framework, planning is one of the three interpersonal roles." You include this in your A2. Is there a problem?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> Yes — AI has misattributed the concept. Planning is not one of Mintzberg's interpersonal roles.</div><div><strong>Why:</strong> Mintzberg's interpersonal roles are figurehead, leader, and liaison. Planning is associated with Fayol's functions of management. AI frequently conflates related theoretical frameworks.</div></div>
+      </div>
+
+      <div class="item-card">
+        <div class="item-card-top"><div class="item-num">8</div><div class="item-content"><div class="item-pattern">When not to use AI · AI-absent judgment</div><div class="item-q">You're in a team tutorial discussion. You're not sure what to say, so you quickly ask AI on your phone and repeat its answer. Is this a good use of AI?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — the learning value of the tutorial comes from forming and defending your own view in real time.</div><div><strong>Why:</strong> Team tutorial assessments (LO4) develop interpersonal and communication skills through live reasoning. Using AI bypasses the skill being developed. Some learning tasks are AI-absent by design.</div></div>
+      </div>
+
+      <div class="coord-note">
+        <div class="coord-note-label">Component C · Coordinator note</div>
+        <div class="coord-note-body">The eight Tier 2 items cover the five AI risk patterns identified in the Phase 1 mapping plus disclosure, misattribution, and the AI-assisted drafting boundary. <strong>Item 7 (Mintzberg misattribution) will need verification against your course's specific theoretical content.</strong> All items, correct answers, and rationale text are open for revision in co-design.</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ══════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════ -->
+<script>
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  ['a','b','c'].forEach(x => {
+    const pb = document.getElementById('pb-' + x);
+    if (pb) pb.style.width = '0%';
+  });
+}
+
+window.addEventListener('scroll', () => {
+  const active = document.querySelector('.view.active');
+  if (!active || active.id === 'view-landing') return;
+  const id = active.id.replace('view-', '');
+  const pb = document.getElementById('pb-' + id);
+  if (!pb) return;
+  const h = document.documentElement;
+  const top = h.scrollTop || document.body.scrollTop;
+  const sh = h.scrollHeight - h.clientHeight;
+  pb.style.width = (sh > 0 ? (top / sh) * 100 : 0) + '%';
+});
+
+function runSim(choice) {
+  document.getElementById('simControls').style.display = 'none';
+  const out = document.getElementById('simOutcome');
+  const title = document.getElementById('simOutcomeTitle');
+  const body = document.getElementById('simOutcomeBody');
+  out.classList.add('show');
+  if (choice === 'trust') {
+    out.className = 'sim-outcome show bad';
+    title.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Academic integrity risk';
+    body.textContent = 'The reference was fabricated. "Journal of Management Studies" is a real ABDC-listed journal — but this article isn\'t in it. Submitting a fake reference in A2 puts your entire assessment at risk, regardless of how credible it looked.';
+  } else {
+    out.className = 'sim-outcome show good';
+    title.innerHTML = '<i class="fa-solid fa-check-circle"></i> Good instinct — you stayed in control';
+    body.textContent = 'A library database search would return zero results — the article doesn\'t exist. One quick check saved you from an integrity issue. This is the Cognitive step in action.';
+  }
+}
+function resetSim() {
+  document.getElementById('simControls').style.display = 'grid';
+  const out = document.getElementById('simOutcome');
+  out.className = 'sim-outcome';
+  out.classList.remove('show');
+}
+
+let quizScore = 0;
+let quizAnswered = 0;
+
+function answerQ(btn, isCorrect, qNum, feedbackText) {
+  const card = btn.closest('.q-card');
+  if (card.dataset.answered) return;
+  card.dataset.answered = 'true';
+  card.querySelectorAll('.q-choice').forEach(b => {
+    b.disabled = true;
+    b.style.pointerEvents = 'none';
+  });
+  if (isCorrect) {
+    btn.classList.add('correct');
+    quizScore++;
+    document.getElementById('quizScore').textContent = quizScore;
+  } else {
+    btn.classList.add('wrong');
+    card.querySelectorAll('.q-choice').forEach(b => {
+      if (b !== btn) b.classList.add('correct');
+    });
+  }
+  const fb = document.getElementById('fb' + qNum);
+  fb.innerHTML = '<i class="fa-solid fa-' + (isCorrect ? 'check-circle' : 'times-circle') + '"></i> ' + feedbackText;
+  fb.className = 'q-feedback show ' + (isCorrect ? 'good' : 'bad');
+  quizAnswered++;
+  if (quizAnswered === 5) {
+    const done = document.getElementById('quizDone');
+    done.classList.add('show');
+    const t = document.getElementById('quizDoneText');
+    if (quizScore === 5) t.textContent = 'Perfect score. You have a strong understanding of responsible AI use in MGTS1301.';
+    else if (quizScore >= 3) t.textContent = quizScore + ' out of 5. Review the questions you missed — they reflect real risks in your assessments.';
+    else t.textContent = quizScore + ' out of 5. It\'s worth revisiting the CAC stages above before your next assessment.';
+    done.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+</script>
+
+</body>
+</html>
