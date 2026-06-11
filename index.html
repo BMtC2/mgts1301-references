@@ -10,14 +10,14 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
 <style>
 :root {
-  /* Brand — UQ purple as sole accent */
+  /* Brand - UQ purple as sole accent */
   --uq:           #51247A;
   --uq-deep:      #3A1A59;
   --uq-soft:      #F2EDF7;
   --uq-border:    #D9CCE5;
   --uq-tint:      #FAF7FC;
 
-  /* Surface — white dominant */
+  /* Surface - white dominant */
   --white:        #FFFFFF;
   --surface:      #FAFAFB;
   --surface-mid:  #F4F4F6;
@@ -27,7 +27,7 @@
   --ink-soft:     #3F3F45;
   --ink-muted:    #6B6B73;
 
-  /* Status — mint (correct), magenta (wrong), cool blue (hint/think) */
+  /* Status - mint (correct), magenta (wrong), cool blue (hint/think) */
   --mint:         #2E8B6B;
   --mint-bg:      #E8F4EF;
   --mint-border:  #B8DCC9;
@@ -156,7 +156,7 @@ a:hover { text-decoration: underline; }
 }
 
 /* ─────────────────────────────────────────────────────────
-   LANDING — HERO
+   LANDING - HERO
 ───────────────────────────────────────────────────────── */
 .landing-hero {
   background: var(--white);
@@ -201,7 +201,7 @@ a:hover { text-decoration: underline; }
 }
 
 /* ─────────────────────────────────────────────────────────
-   LANDING — TILES
+   LANDING - TILES
 ───────────────────────────────────────────────────────── */
 .landing-tiles-wrap {
   background: var(--surface);
@@ -1148,7 +1148,7 @@ a:hover { text-decoration: underline; }
     <div class="landing-hero-inner">
       <div class="hero-eyebrow">MGTS1301 AI Integration Package</div>
       <h1 class="hero-title">Three reference artefacts for your review.</h1>
-      <p class="hero-body">This page accompanies the MGTS1301 AI Integration Package. It contains three reference artefacts — provided so you can see what each component looks like in practice before the co-design conversation in early June.</p>
+      <p class="hero-body">This page accompanies the MGTS1301 AI Integration Package. It contains three reference artefacts - provided so you can see what each component looks like in practice before the co-design conversation in early June.</p>
       <p class="hero-meta">Choose a component to explore. All wording, scenarios, and calibration are open to your input.</p>
     </div>
   </section>
@@ -1363,7 +1363,7 @@ a:hover { text-decoration: underline; }
           </div>
         </div>
         <div id="simControls" class="sim-choices">
-          <button class="sim-btn" onclick="runSim('trust')"><i class="fa-solid fa-copy"></i> Add to reference list — it looks credible</button>
+          <button class="sim-btn" onclick="runSim('trust')"><i class="fa-solid fa-copy"></i> Add to reference list - it looks credible</button>
           <button class="sim-btn" onclick="runSim('check')"><i class="fa-solid fa-magnifying-glass"></i> Search the UQ Library first</button>
         </div>
         <div id="simOutcome" class="sim-outcome">
@@ -1381,7 +1381,7 @@ a:hover { text-decoration: underline; }
       <div class="q-card">
         <div class="q-head"><div class="q-num">1</div><div class="q-text">You're writing your A2 and ask AI for a reference about leadership under pressure. AI gives you a citation that looks professional. What should you do?</div></div>
         <div class="q-choices">
-          <button class="q-choice" onclick="answerQ(this,false,1,'AI regularly generates references that look real but don\'t exist. A2 requires a minimum of 4 ABDC-listed sources. A 30-second UQ Library search would catch this before it becomes an integrity issue.')">Add it to your reference list — it looks credible.</button>
+          <button class="q-choice" onclick="answerQ(this,false,1,'AI regularly generates references that look real but don\'t exist. A2 requires a minimum of 4 ABDC-listed sources. A 30-second UQ Library search would catch this before it becomes an integrity issue.')">Add it to your reference list - it looks credible.</button>
           <button class="q-choice" onclick="answerQ(this,true,1, 'Correct. AI regularly generates references that look real but don\'t exist. A 30-second UQ Library search confirms whether the article actually exists.')">Search for it in the UQ Library before using it.</button>
         </div>
         <div class="q-feedback" id="fb1"></div>
@@ -1390,26 +1390,26 @@ a:hover { text-decoration: underline; }
       <div class="q-card">
         <div class="q-head"><div class="q-num">2</div><div class="q-text">Your team struggled with communication during the simulation. You describe this to AI and it gives you a clear three-paragraph explanation. Is this a solid basis for your A2?</div></div>
         <div class="q-choices">
-          <button class="q-choice" onclick="answerQ(this,false,2,'AI can only produce generic explanations. Your A2 must be grounded in your team\'s actual decisions, specific roles, and real moments. If AI\'s answer could describe any team anywhere, it doesn\'t reflect your experience.')">Yes — the AI's explanation sounds right for my team.</button>
-          <button class="q-choice" onclick="answerQ(this,true,2, 'Correct. AI can only produce generic explanations. Your A2 must be grounded in your team\'s actual decisions, specific roles, and real moments.')">Not quite — I need to check whether this matches what happened in my team.</button>
+          <button class="q-choice" onclick="answerQ(this,false,2,'AI can only produce generic explanations. Your A2 must be grounded in your team\'s actual decisions, specific roles, and real moments. If AI\'s answer could describe any team anywhere, it doesn\'t reflect your experience.')">Yes - the AI's explanation sounds right for my team.</button>
+          <button class="q-choice" onclick="answerQ(this,true,2, 'Correct. AI can only produce generic explanations. Your A2 must be grounded in your team\'s actual decisions, specific roles, and real moments.')">Not quite - I need to check whether this matches what happened in my team.</button>
         </div>
         <div class="q-feedback" id="fb2"></div>
       </div>
 
       <div class="q-card">
-        <div class="q-head"><div class="q-num">3</div><div class="q-text">You ask AI to explain transformational vs transactional leadership. AI says: "Both are quite similar — they both motivate team members and set clear goals. The difference is mainly in communication style." Is there a problem?</div></div>
+        <div class="q-head"><div class="q-num">3</div><div class="q-text">You ask AI to explain transformational vs transactional leadership. AI says: "Both are quite similar - they both motivate team members and set clear goals. The difference is mainly in communication style." Is there a problem?</div></div>
         <div class="q-choices">
-          <button class="q-choice" onclick="answerQ(this,false,3,'Transformational leadership focuses on inspiring intrinsic motivation and meaningful change; transactional focuses on rewards and consequences. These are fundamentally different models. AI frequently blurs distinctions between closely named concepts.')">No problem — that sounds like a reasonable summary.</button>
-          <button class="q-choice" onclick="answerQ(this,true,3, 'Correct. These are fundamentally different models — not stylistic variations. Transformational motivates through inspiration; transactional motivates through rewards and consequences. Your textbook is the reliable source.')">Yes — this misses the core distinction between these two theories.</button>
+          <button class="q-choice" onclick="answerQ(this,false,3,'Transformational leadership focuses on inspiring intrinsic motivation and meaningful change; transactional focuses on rewards and consequences. These are fundamentally different models. AI frequently blurs distinctions between closely named concepts.')">No problem - that sounds like a reasonable summary.</button>
+          <button class="q-choice" onclick="answerQ(this,true,3, 'Correct. These are fundamentally different models - not stylistic variations. Transformational motivates through inspiration; transactional motivates through rewards and consequences. Your textbook is the reliable source.')">Yes - this misses the core distinction between these two theories.</button>
         </div>
         <div class="q-feedback" id="fb3"></div>
       </div>
 
       <div class="q-card">
-        <div class="q-head"><div class="q-num">4</div><div class="q-text">A classmate says: "I described my whole Everest experience to ChatGPT and asked it to write my A2 analysis. I told it which theories to use — the ideas are all mine, I just let AI write it up. That's fine, right?"</div></div>
+        <div class="q-head"><div class="q-num">4</div><div class="q-text">A classmate says: "I described my whole Everest experience to ChatGPT and asked it to write my A2 analysis. I told it which theories to use - the ideas are all mine, I just let AI write it up. That's fine, right?"</div></div>
         <div class="q-choices">
-          <button class="q-choice" onclick="answerQ(this,false,4,'AI doing the writing is different from AI supporting your thinking. The learning outcome assessed is your ability to apply management theory to your own experience. Disclosure doesn\'t change whether the work demonstrates your learning.')">That's fine — the ideas came from you, so it counts as your work.</button>
-          <button class="q-choice" onclick="answerQ(this,true,4, 'Correct. AI doing the writing is different from AI supporting your thinking. If you can\'t explain in your own words why a theory fits your team\'s situation, the analysis isn\'t demonstrating your learning.')">That's risky — AI doing the writing is different from AI supporting your thinking.</button>
+          <button class="q-choice" onclick="answerQ(this,false,4,'AI doing the writing is different from AI supporting your thinking. The learning outcome assessed is your ability to apply management theory to your own experience. Disclosure doesn\'t change whether the work demonstrates your learning.')">That's fine - the ideas came from you, so it counts as your work.</button>
+          <button class="q-choice" onclick="answerQ(this,true,4, 'Correct. AI doing the writing is different from AI supporting your thinking. If you can\'t explain in your own words why a theory fits your team\'s situation, the analysis isn\'t demonstrating your learning.')">That's risky - AI doing the writing is different from AI supporting your thinking.</button>
         </div>
         <div class="q-feedback" id="fb4"></div>
       </div>
@@ -1417,8 +1417,8 @@ a:hover { text-decoration: underline; }
       <div class="q-card">
         <div class="q-head"><div class="q-num">5</div><div class="q-text">You're preparing for the Week 3 tutorial on ethics. You describe a manager's decision to AI and ask "Is this ethical?" AI confidently says yes, because it maximises outcomes for the majority. Should you use this conclusion?</div></div>
         <div class="q-choices">
-          <button class="q-choice" onclick="answerQ(this,false,5,'Ethical analysis in management involves competing interests, cultural context, power dynamics, and long-term consequences. MGTS1301 develops your ability to engage with diverse cultural and social perspectives (LO3), which goes well beyond AI\'s utilitarian summary.')">Yes — that's a reasonable ethical analysis.</button>
-          <button class="q-choice" onclick="answerQ(this,true,5, 'Correct. Ethical analysis involves competing interests, cultural context, power dynamics, and long-term consequences — not just a calculation of who benefits most. MGTS1301 (LO3) requires more than AI\'s utilitarian summary.')">Not necessarily — ethical analysis is more complex than this.</button>
+          <button class="q-choice" onclick="answerQ(this,false,5,'Ethical analysis in management involves competing interests, cultural context, power dynamics, and long-term consequences. MGTS1301 develops your ability to engage with diverse cultural and social perspectives (LO3), which goes well beyond AI\'s utilitarian summary.')">Yes - that's a reasonable ethical analysis.</button>
+          <button class="q-choice" onclick="answerQ(this,true,5, 'Correct. Ethical analysis involves competing interests, cultural context, power dynamics, and long-term consequences - not just a calculation of who benefits most. MGTS1301 (LO3) requires more than AI\'s utilitarian summary.')">Not necessarily - ethical analysis is more complex than this.</button>
         </div>
         <div class="q-feedback" id="fb5"></div>
       </div>
@@ -1441,7 +1441,7 @@ a:hover { text-decoration: underline; }
         <div>
           <div class="checklist-col-title">After using AI</div>
           <label class="checklist-item"><input type="checkbox"><span class="checklist-item-text">I've verified every reference AI gave me in the UQ Library database.</span></label>
-          <label class="checklist-item"><input type="checkbox"><span class="checklist-item-text">My analysis reflects what actually happened in my team — not a generic summary AI could have written for anyone.</span></label>
+          <label class="checklist-item"><input type="checkbox"><span class="checklist-item-text">My analysis reflects what actually happened in my team - not a generic summary AI could have written for anyone.</span></label>
           <label class="checklist-item"><input type="checkbox"><span class="checklist-item-text">I've completed the A2 disclosure statement describing how I used AI and where I chose not to.</span></label>
         </div>
       </div>
@@ -1496,7 +1496,7 @@ a:hover { text-decoration: underline; }
         <div class="bento-card accent col-4">
           <div class="bento-eyebrow">What it is</div>
           <div class="bento-title">A structured AI instruction set</div>
-          <div class="bento-body">When a student pastes the Protocol into an AI platform as their first message, it constrains the AI to operate as a Socratic thinking coach — not a writing assistant.</div>
+          <div class="bento-body">When a student pastes the Protocol into an AI platform as their first message, it constrains the AI to operate as a Socratic thinking coach - not a writing assistant.</div>
         </div>
         <div class="bento-card accent-soft col-4">
           <div class="bento-eyebrow">How it relates to Component B</div>
@@ -1526,10 +1526,10 @@ a:hover { text-decoration: underline; }
 
       <h3 class="section-title" style="margin-top:64px;">Design philosophy · Four principles</h3>
       <div class="bento" style="margin-top:24px;">
-        <div class="bento-card col-6"><div class="bento-eyebrow">Principle 1</div><div class="bento-title">AI-assisted, not AI-guided</div><div class="bento-body">In an AI-assisted task, the student designs the analytical path; AI accelerates execution. The reverse — AI proposing analysis the student verifies — is not appropriate here, because the assessment requires interpretation of lived experience AI has no access to.</div></div>
-        <div class="bento-card col-6"><div class="bento-eyebrow">Principle 2</div><div class="bento-title">Constraint as pedagogy</div><div class="bento-body">The Protocol's restrictions are the teaching mechanism. By refusing to write, AI redirects the student back to their own thinking — repeatedly, structurally. The constraint is what produces the learning.</div></div>
-        <div class="bento-card col-6"><div class="bento-eyebrow">Principle 3</div><div class="bento-title">Universal protection across platforms</div><div class="bento-body">A student may use Claude, ChatGPT, Gemini, or any other platform. The Protocol travels with them — same constraints, same Socratic posture, regardless of which AI they reach for.</div></div>
-        <div class="bento-card col-6"><div class="bento-eyebrow">Principle 4</div><div class="bento-title">Visible Socratic posture</div><div class="bento-body">The Protocol makes it observable when AI is asking questions versus generating answers. This makes responsible AI use auditable — by the student, and by the student's own reflection on what they actually did.</div></div>
+        <div class="bento-card col-6"><div class="bento-eyebrow">Principle 1</div><div class="bento-title">AI-assisted, not AI-guided</div><div class="bento-body">In an AI-assisted task, the student designs the analytical path; AI accelerates execution. The reverse - AI proposing analysis the student verifies - is not appropriate here, because the assessment requires interpretation of lived experience AI has no access to.</div></div>
+        <div class="bento-card col-6"><div class="bento-eyebrow">Principle 2</div><div class="bento-title">Constraint as pedagogy</div><div class="bento-body">The Protocol's restrictions are the teaching mechanism. By refusing to write, AI redirects the student back to their own thinking - repeatedly, structurally. The constraint is what produces the learning.</div></div>
+        <div class="bento-card col-6"><div class="bento-eyebrow">Principle 3</div><div class="bento-title">Universal protection across platforms</div><div class="bento-body">A student may use Claude, ChatGPT, Gemini, or any other platform. The Protocol travels with them - same constraints, same Socratic posture, regardless of which AI they reach for.</div></div>
+        <div class="bento-card col-6"><div class="bento-eyebrow">Principle 4</div><div class="bento-title">Visible Socratic posture</div><div class="bento-body">The Protocol makes it observable when AI is asking questions versus generating answers. This makes responsible AI use auditable - by the student, and by the student's own reflection on what they actually did.</div></div>
       </div>
 
       <h3 class="section-title" style="margin-top:64px;">Sample interaction</h3>
@@ -1548,8 +1548,8 @@ a:hover { text-decoration: underline; }
           </div>
           <div class="sample-int-turn protocol">
             <div class="sample-int-actor protocol">AI (Protocol-mediated)</div>
-            <div class="sample-int-text">That's not something I can do — I wasn't in your team and don't know what actually happened in your simulation. Tell me first: what's the single most significant leadership moment from your run that you want to analyse? A decision, a conflict, a turning point?</div>
-            <div class="sample-int-annotation"><strong>What just happened:</strong> Layer 3 (Hard Blocks) refused the writing request. Layer 8 redirected the student to identify a specific simulation moment — initiating the thinking pathway in Layer 4.</div>
+            <div class="sample-int-text">That's not something I can do - I wasn't in your team and don't know what actually happened in your simulation. Tell me first: what's the single most significant leadership moment from your run that you want to analyse? A decision, a conflict, a turning point?</div>
+            <div class="sample-int-annotation"><strong>What just happened:</strong> Layer 3 (Hard Blocks) refused the writing request. Layer 8 redirected the student to identify a specific simulation moment - initiating the thinking pathway in Layer 4.</div>
           </div>
           <div class="sample-int-turn">
             <div class="sample-int-actor student">Student</div>
@@ -1557,7 +1557,7 @@ a:hover { text-decoration: underline; }
           </div>
           <div class="sample-int-turn protocol">
             <div class="sample-int-actor protocol">AI (Protocol-mediated)</div>
-            <div class="sample-int-text">You've named the theory and described the moment. Now anchor it more tightly: what specifically about this decision aligns with <em>transformational</em> rather than <em>transactional</em> leadership? And — what would a teammate who disagreed have said in that moment?</div>
+            <div class="sample-int-text">You've named the theory and described the moment. Now anchor it more tightly: what specifically about this decision aligns with <em>transformational</em> rather than <em>transactional</em> leadership? And - what would a teammate who disagreed have said in that moment?</div>
             <div class="sample-int-annotation"><strong>What just happened:</strong> Layer 5 (Reactive Behaviours) detected theory-naming without theoretical specificity. Layer 6 (Discipline Detection) prompted the student to consider an alternative stakeholder perspective.</div>
           </div>
         </div>
@@ -1565,7 +1565,7 @@ a:hover { text-decoration: underline; }
 
       <div class="coord-note">
         <div class="coord-note-label">Component B · Coordinator note</div>
-        <div class="coord-note-body">The Protocol is the AI-side component of Component B; the student-facing Use Guide is the human-side complement. The Protocol is optional for students — those who use it engage AI in a Socratic coaching mode. <strong>Full Protocol text and the Use Guide draft will be shared directly with you during co-design discussions, with appropriate access controls.</strong></div>
+        <div class="coord-note-body">The Protocol is the AI-side component of Component B; the student-facing Use Guide is the human-side complement. The Protocol is optional for students - those who use it engage AI in a Socratic coaching mode. <strong>Full Protocol text and the Use Guide draft will be shared directly with you during co-design discussions, with appropriate access controls.</strong></div>
       </div>
 
     </div>
@@ -1601,7 +1601,7 @@ a:hover { text-decoration: underline; }
     <div class="container">
       <div class="comp-hero-eyebrow">Component C · GenAI Literacy Items</div>
       <h2 class="comp-hero-title">A two-tier item structure illustrating tone and calibration.</h2>
-      <p class="comp-hero-body">A reference set for co-design — not a finished quiz. Illustrates the two-tier structure, the capabilities these items aim to build in students, and the tone and difficulty calibration.</p>
+      <p class="comp-hero-body">A reference set for co-design - not a finished quiz. Illustrates the two-tier structure, the capabilities these items aim to build in students, and the tone and difficulty calibration.</p>
     </div>
   </div>
 
@@ -1615,12 +1615,12 @@ a:hover { text-decoration: underline; }
         <div class="delivers-item">
           <div class="delivers-icon"><i class="fa-solid fa-magnifying-glass"></i></div>
           <div class="delivers-title">Pattern recognition</div>
-          <div class="delivers-body">Students can spot fabricated references, blurred theoretical distinctions, and generic content masquerading as analysis — before submitting.</div>
+          <div class="delivers-body">Students can spot fabricated references, blurred theoretical distinctions, and generic content masquerading as analysis - before submitting.</div>
         </div>
         <div class="delivers-item">
           <div class="delivers-icon"><i class="fa-solid fa-route"></i></div>
           <div class="delivers-title">Workflow judgment</div>
-          <div class="delivers-body">Students learn when to use AI, how to use AI, and — crucially — when not to. The Week 3 tutorial and team assessments require this distinction.</div>
+          <div class="delivers-body">Students learn when to use AI, how to use AI, and - crucially - when not to. The Week 3 tutorial and team assessments require this distinction.</div>
         </div>
         <div class="delivers-item">
           <div class="delivers-icon"><i class="fa-solid fa-file-signature"></i></div>
@@ -1633,12 +1633,12 @@ a:hover { text-decoration: underline; }
       <div class="tier-grid" style="margin-top:24px;">
         <div class="tier-box t1">
           <div class="tier-badge">Tier 1 · Program-level</div>
-          <div class="tier-box-scope">12–15 foundational items covering AI mechanisms, prompting principles, and bias awareness. Taken once early in Year 1 — not repeated in subsequent courses.</div>
+          <div class="tier-box-scope">12–15 foundational items covering AI mechanisms, prompting principles, and bias awareness. Taken once early in Year 1 - not repeated in subsequent courses.</div>
           <div class="tier-box-detail">Scope: What AI is, how it works, what "hallucination" means, basic prompting ethics.</div>
         </div>
         <div class="tier-box t2">
           <div class="tier-badge">Tier 2 · MGTS1301-specific</div>
-          <div class="tier-box-scope">6–8 items per course, focused on AI risk patterns most relevant to management. Students who've completed Tier 1 take only the extension — no repeat of foundational content.</div>
+          <div class="tier-box-scope">6–8 items per course, focused on AI risk patterns most relevant to management. Students who've completed Tier 1 take only the extension - no repeat of foundational content.</div>
           <div class="tier-box-detail">Scope: Reference fabrication in management contexts, simulation-specific analysis, theory confusion, ethical reasoning limits.</div>
         </div>
       </div>
@@ -1647,7 +1647,7 @@ a:hover { text-decoration: underline; }
       </div>
 
       <!-- TIER 1 -->
-      <div class="item-section-title tier1">Tier 1 · Program-level examples <span class="item-section-meta">3 sample items — full set of 12–15 to be built at program level</span></div>
+      <div class="item-section-title tier1">Tier 1 · Program-level examples <span class="item-section-meta">3 sample items - full set of 12–15 to be built at program level</span></div>
 
       <div class="item-card">
         <div class="item-card-top"><div class="item-num t1">T1</div><div class="item-content"><div class="item-q">You ask AI to summarise a journal article. AI gives you a confident, well-written summary. What is the most important next step?</div></div></div>
@@ -1655,56 +1655,56 @@ a:hover { text-decoration: underline; }
       </div>
 
       <div class="item-card">
-        <div class="item-card-top"><div class="item-num t1">T1</div><div class="item-content"><div class="item-q">AI gives you a citation that looks credible — real journal name, plausible author, recent year. Is it safe to use without checking?</div></div></div>
-        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — search the database first. AI frequently fabricates citations that look real.</div><div><strong>Why:</strong> This is called "hallucination" — AI generates plausible-looking output that doesn't correspond to reality. A real journal name paired with a fabricated article title is a common pattern.</div></div>
+        <div class="item-card-top"><div class="item-num t1">T1</div><div class="item-content"><div class="item-q">AI gives you a citation that looks credible - real journal name, plausible author, recent year. Is it safe to use without checking?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No - search the database first. AI frequently fabricates citations that look real.</div><div><strong>Why:</strong> This is called "hallucination" - AI generates plausible-looking output that doesn't correspond to reality. A real journal name paired with a fabricated article title is a common pattern.</div></div>
       </div>
 
       <div class="item-card">
         <div class="item-card-top"><div class="item-num t1">T1</div><div class="item-content"><div class="item-q">You use AI to help brainstorm ideas for your assignment, then write the whole thing yourself. Do you need to disclose AI use?</div></div></div>
-        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> Yes — any use of AI in the process should be disclosed, even brainstorming.</div><div><strong>Why:</strong> UQBS policy requires transparent disclosure of all AI use in the process, not just in the final text.</div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> Yes - any use of AI in the process should be disclosed, even brainstorming.</div><div><strong>Why:</strong> UQBS policy requires transparent disclosure of all AI use in the process, not just in the final text.</div></div>
       </div>
 
       <!-- TIER 2 -->
-      <div class="item-section-title">Tier 2 · MGTS1301-specific drafted items <span class="item-section-meta">8 items — awaiting your validation</span></div>
+      <div class="item-section-title">Tier 2 · MGTS1301-specific drafted items <span class="item-section-meta">8 items - awaiting your validation</span></div>
 
       <div class="item-card">
         <div class="item-card-top"><div class="item-num">1</div><div class="item-content"><div class="item-pattern">Reference fabrication · management context</div><div class="item-q">You're writing your A2 and ask AI for a reference on transformational leadership. AI gives you: "Bass, B.M. &amp; Riggio, R.E. (2022). Transformational Leadership in Teams. Journal of Applied Psychology, 108(4), 412–430." Is this safe to use?</div></div></div>
-        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — verify it in the UQ Library before using it.</div><div><strong>Why:</strong> Bass and Riggio are real scholars and the Journal of Applied Psychology is a real ABDC-listed journal — but the specific article, volume, and page numbers may be fabricated. A fake reference in A2 puts your entire submission at risk.</div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No - verify it in the UQ Library before using it.</div><div><strong>Why:</strong> Bass and Riggio are real scholars and the Journal of Applied Psychology is a real ABDC-listed journal - but the specific article, volume, and page numbers may be fabricated. A fake reference in A2 puts your entire submission at risk.</div></div>
       </div>
 
       <div class="item-card">
         <div class="item-card-top"><div class="item-num">2</div><div class="item-content"><div class="item-pattern">Simulation experience vs AI-generated content</div><div class="item-q">You describe your team's communication problems to AI and it gives you a well-structured explanation of why teams struggle under pressure. Could you use this as the basis for your A2?</div></div></div>
-        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — your A2 must be grounded in what specifically happened in your team.</div><div><strong>Why:</strong> AI can only produce generic explanations. A2 requires you to analyse the specific decisions, roles, and moments in your simulation. If AI's explanation could describe any team anywhere, it doesn't reflect your experience.</div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No - your A2 must be grounded in what specifically happened in your team.</div><div><strong>Why:</strong> AI can only produce generic explanations. A2 requires you to analyse the specific decisions, roles, and moments in your simulation. If AI's explanation could describe any team anywhere, it doesn't reflect your experience.</div></div>
       </div>
 
       <div class="item-card">
-        <div class="item-card-top"><div class="item-num">3</div><div class="item-content"><div class="item-pattern">Theory-name confusion</div><div class="item-q">AI tells you: "Transformational and transactional leadership are quite similar — both involve motivating team members and setting clear goals." Is this accurate?</div></div></div>
-        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — these are fundamentally different models, not variations of the same thing.</div><div><strong>Why:</strong> Transformational leadership motivates through inspiration and intrinsic meaning. Transactional motivates through rewards and consequences. AI frequently blurs distinctions between closely named concepts.</div></div>
+        <div class="item-card-top"><div class="item-num">3</div><div class="item-content"><div class="item-pattern">Theory-name confusion</div><div class="item-q">AI tells you: "Transformational and transactional leadership are quite similar - both involve motivating team members and setting clear goals." Is this accurate?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No - these are fundamentally different models, not variations of the same thing.</div><div><strong>Why:</strong> Transformational leadership motivates through inspiration and intrinsic meaning. Transactional motivates through rewards and consequences. AI frequently blurs distinctions between closely named concepts.</div></div>
       </div>
 
       <div class="item-card">
         <div class="item-card-top"><div class="item-num">4</div><div class="item-content"><div class="item-pattern">Disclosure · what it means and why it matters</div><div class="item-q">You've used AI to clarify some management concepts while writing your A2. You decide not to mention this because "the words are all mine." Is this the right approach?</div></div></div>
-        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — UQBS requires disclosure of all AI use in the process, not just AI-generated text.</div><div><strong>Why:</strong> Disclosure is about transparency in your process, not just your output. MGTS1301 recognises responsible, transparent AI use positively.</div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No - UQBS requires disclosure of all AI use in the process, not just AI-generated text.</div><div><strong>Why:</strong> Disclosure is about transparency in your process, not just your output. MGTS1301 recognises responsible, transparent AI use positively.</div></div>
       </div>
 
       <div class="item-card">
         <div class="item-card-top"><div class="item-num">5</div><div class="item-content"><div class="item-pattern">Ethical analysis · limits of AI reasoning</div><div class="item-q">You ask AI to evaluate whether a management decision was ethical. AI responds confidently with a three-point analysis concluding it was ethical. Should you present this in your tutorial?</div></div></div>
-        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> Not without critically examining it — ethical analysis requires judgment AI can't perform.</div><div><strong>Why:</strong> Ethical analysis involves competing interests, cultural context, power dynamics, and consequences that affect different stakeholders differently. AI defaults to simplified reasoning. MGTS1301 specifically develops your ability to engage with diverse cultural and social perspectives (LO3).</div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> Not without critically examining it - ethical analysis requires judgment AI can't perform.</div><div><strong>Why:</strong> Ethical analysis involves competing interests, cultural context, power dynamics, and consequences that affect different stakeholders differently. AI defaults to simplified reasoning. MGTS1301 specifically develops your ability to engage with diverse cultural and social perspectives (LO3).</div></div>
       </div>
 
       <div class="item-card">
-        <div class="item-card-top"><div class="item-num">6</div><div class="item-content"><div class="item-pattern">AI-assisted drafting · where the line is</div><div class="item-q">A classmate says: "I described my Everest experience to AI and it wrote my A2 for me. The ideas are all mine — I just asked AI to write it up. That's the same as using a writing tutor." Is this reasoning correct?</div></div></div>
-        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — AI writing the analysis is fundamentally different from AI supporting the thinking.</div><div><strong>Why:</strong> The learning outcome in A2 is your ability to apply management theory to your own experience. A writing tutor gives feedback on your draft; they don't produce it.</div></div>
+        <div class="item-card-top"><div class="item-num">6</div><div class="item-content"><div class="item-pattern">AI-assisted drafting · where the line is</div><div class="item-q">A classmate says: "I described my Everest experience to AI and it wrote my A2 for me. The ideas are all mine - I just asked AI to write it up. That's the same as using a writing tutor." Is this reasoning correct?</div></div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No - AI writing the analysis is fundamentally different from AI supporting the thinking.</div><div><strong>Why:</strong> The learning outcome in A2 is your ability to apply management theory to your own experience. A writing tutor gives feedback on your draft; they don't produce it.</div></div>
       </div>
 
       <div class="item-card">
         <div class="item-card-top"><div class="item-num">7</div><div class="item-content"><div class="item-pattern">Misattribution of theory</div><div class="item-q">AI tells you: "According to Mintzberg's (1973) management roles framework, planning is one of the three interpersonal roles." You include this in your A2. Is there a problem?</div></div></div>
-        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> Yes — AI has misattributed the concept. Planning is not one of Mintzberg's interpersonal roles.</div><div><strong>Why:</strong> Mintzberg's interpersonal roles are figurehead, leader, and liaison. Planning is associated with Fayol's functions of management. AI frequently conflates related theoretical frameworks.</div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> Yes - AI has misattributed the concept. Planning is not one of Mintzberg's interpersonal roles.</div><div><strong>Why:</strong> Mintzberg's interpersonal roles are figurehead, leader, and liaison. Planning is associated with Fayol's functions of management. AI frequently conflates related theoretical frameworks.</div></div>
       </div>
 
       <div class="item-card">
         <div class="item-card-top"><div class="item-num">8</div><div class="item-content"><div class="item-pattern">When not to use AI · AI-absent judgment</div><div class="item-q">You're in a team tutorial discussion. You're not sure what to say, so you quickly ask AI on your phone and repeat its answer. Is this a good use of AI?</div></div></div>
-        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No — the learning value of the tutorial comes from forming and defending your own view in real time.</div><div><strong>Why:</strong> Team tutorial assessments (LO4) develop interpersonal and communication skills through live reasoning. Using AI bypasses the skill being developed. Some learning tasks are AI-absent by design.</div></div>
+        <div class="item-card-bottom"><div class="item-answer"><i class="fa-solid fa-check"></i> No - the learning value of the tutorial comes from forming and defending your own view in real time.</div><div><strong>Why:</strong> Team tutorial assessments (LO4) develop interpersonal and communication skills through live reasoning. Using AI bypasses the skill being developed. Some learning tasks are AI-absent by design.</div></div>
       </div>
 
       <div class="coord-note">
@@ -1753,11 +1753,11 @@ function runSim(choice) {
   if (choice === 'trust') {
     out.className = 'sim-outcome show bad';
     title.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Academic integrity risk';
-    body.textContent = 'The reference was fabricated. "Journal of Management Studies" is a real ABDC-listed journal — but this article isn\'t in it. Submitting a fake reference in A2 puts your entire assessment at risk, regardless of how credible it looked.';
+    body.textContent = 'The reference was fabricated. "Journal of Management Studies" is a real ABDC-listed journal - but this article isn\'t in it. Submitting a fake reference in A2 puts your entire assessment at risk, regardless of how credible it looked.';
   } else {
     out.className = 'sim-outcome show good';
-    title.innerHTML = '<i class="fa-solid fa-check-circle"></i> Good instinct — you stayed in control';
-    body.textContent = 'A library database search would return zero results — the article doesn\'t exist. One quick check saved you from an integrity issue. This is the Cognitive step in action.';
+    title.innerHTML = '<i class="fa-solid fa-check-circle"></i> Good instinct - you stayed in control';
+    body.textContent = 'A library database search would return zero results - the article doesn\'t exist. One quick check saved you from an integrity issue. This is the Cognitive step in action.';
   }
 }
 function resetSim() {
@@ -1797,7 +1797,7 @@ function answerQ(btn, isCorrect, qNum, feedbackText) {
     done.classList.add('show');
     const t = document.getElementById('quizDoneText');
     if (quizScore === 5) t.textContent = 'Perfect score. You have a strong understanding of responsible AI use in MGTS1301.';
-    else if (quizScore >= 3) t.textContent = quizScore + ' out of 5. Review the questions you missed — they reflect real risks in your assessments.';
+    else if (quizScore >= 3) t.textContent = quizScore + ' out of 5. Review the questions you missed - they reflect real risks in your assessments.';
     else t.textContent = quizScore + ' out of 5. It\'s worth revisiting the CAC stages above before your next assessment.';
     done.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
